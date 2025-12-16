@@ -16,16 +16,13 @@ after_success:
   - docker build -t mboateng/multi-nginx ./nginx
   - docker build -t mboateng/multi-server ./server
   - docker build -t mboateng/multi-worker ./worker
+  # Log in to the docker CLI
+  - echo "$DOCKER_PASSWORD" | docker login -u "$DOCKER_ID" --password-stdin
+  # Take those images and push them to docker hub
+  - docker push mboateng/multi-client
+  - docker push mboateng/multi-nginx
+  - docker push mboateng/multi-server
+  - docker push mboateng/multi-worker
 
 
-deploy:
-  provider: elasticbeanstalk
-  region: "eu-north-1"
-  app: "frontend"
-  env: "Frontend-env"
-  bucket_name: "elasticbeanstalk-eu-north-1-474668415569"
-  bucket_path: "frontend"
-  on:
-    branch: main
-  access_key_id: $AWS_ACCESS_KEY
-  secret_access_key: "$AWS_SECRET_KEY"
+#login to docker
